@@ -1799,7 +1799,7 @@ double biBFS(int s, int t){
     return mu;
 }
 
-double BSMQuery(int s, int t, string regL, bool fixLflag){
+double BSMQuery(int s, int t, string regL, bool fixLflag, bool prepareOnly = false){
     s--, t--;
     if(!fixLflag){
         Reg2minDFA(regL);
@@ -1859,7 +1859,7 @@ double BSMQuery(int s, int t, string regL, bool fixLflag){
                 }
             }
     }
-    if (s == t)
+    if (prepareOnly || (s == t && finalFlag[DFAq0]))
         return 0;
     touch(s), touch(t);
     df[DFAq0][s] = 0;
@@ -1880,7 +1880,7 @@ void rep(string qi, string sfile, string &setres, string reg, bool fixflag){
         while (~fscanf(fp_query, "%d%d", &qs, &qt)){
             queryset.push_back(II(qs, qt));
         }
-        BSMQuery(1, 1, reg, 0);
+        BSMQuery(1, 1, reg, 0, /*prepareOnly=*/true);
     }
     else{
         char regarray[200];
